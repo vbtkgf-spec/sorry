@@ -1,0 +1,1456 @@
+/* ==========================================================================
+   HEARTFELT ECHOES - DESIGN SYSTEM & STYLESHEET
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Variables & Base Setup
+   -------------------------------------------------------------------------- */
+:root {
+    /* Default Theme: Soft Rose */
+    --bg-gradient: linear-gradient(135deg, #fff0f3 0%, #ffccd5 50%, #ffb3c1 100%);
+    --accent-color: #ff4d6d;
+    --accent-hover: #c9184a;
+    --accent-secondary: #ff8fa3;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --text-primary: #590d22;
+    --text-secondary: #800f2f;
+    --card-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+    --font-heading: 'Dancing Script', cursive;
+    --font-handwriting: 'Caveat', cursive;
+    --font-body: 'Outfit', sans-serif;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* GPU Hardware Acceleration for 60fps Smoothness */
+.envelope-wrapper,
+.envelope-box,
+.envelope-flap,
+.letter-card,
+.modal,
+.studio-container,
+.floating-btn,
+.stage {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Theme: Midnight Stars 🌙 */
+body.theme-midnight {
+    --bg-gradient: linear-gradient(135deg, #0b091a 0%, #161233 50%, #2b1f4d 100%);
+    --accent-color: #ffd166;
+    --accent-hover: #ffb703;
+    --accent-secondary: #a06cd5;
+    --glass-bg: rgba(26, 20, 48, 0.7);
+    --glass-border: rgba(160, 108, 213, 0.3);
+    --text-primary: #f8f9fa;
+    --text-secondary: #e0aaff;
+    --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Theme: Lavender Dream 🪻 */
+body.theme-lavender {
+    --bg-gradient: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+    --accent-color: #9333ea;
+    --accent-hover: #7e22ce;
+    --accent-secondary: #c084fc;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.85);
+    --text-primary: #3b0764;
+    --text-secondary: #581c87;
+    --card-shadow: 0 20px 40px rgba(147, 51, 234, 0.15);
+}
+
+/* Theme: Honey & Sunset 🐝 */
+body.theme-sunset {
+    --bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 50%, #fed7aa 100%);
+    --accent-color: #ea580c;
+    --accent-hover: #c2410c;
+    --accent-secondary: #fb923c;
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --text-primary: #431407;
+    --text-secondary: #7c2d12;
+    --card-shadow: 0 20px 40px rgba(234, 88, 12, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Canvas Background */
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Glassmorphism Panel Utility */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   2. Floating Action Buttons (Audio & Studio)
+   -------------------------------------------------------------------------- */
+.floating-btn {
+    position: fixed;
+    top: 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+}
+
+.floating-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--accent-color);
+    color: #ffffff;
+}
+
+.audio-btn { left: 24px; }
+.studio-btn { right: 24px; }
+
+/* Sound wave animation */
+.sound-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 12px;
+}
+
+.sound-wave span {
+    width: 3px;
+    height: 100%;
+    background: currentColor;
+    border-radius: 3px;
+    animation: wave 1.2s infinite ease-in-out;
+}
+
+.sound-wave span:nth-child(2) { animation-delay: 0.2s; }
+.sound-wave span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wave {
+    0%, 100% { height: 4px; }
+    50% { height: 14px; }
+}
+
+/* --------------------------------------------------------------------------
+   3. Main App Container & Stage Layouts
+   -------------------------------------------------------------------------- */
+.app-container {
+    position: relative;
+    z-index: 10;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 80px 20px 60px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stage {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.stage.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. STAGE 1: Envelope Unboxing Animation
+   -------------------------------------------------------------------------- */
+.envelope-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    position: relative;
+}
+
+.glowing-halo {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: var(--accent-secondary);
+    filter: blur(80px);
+    opacity: 0.5;
+    border-radius: 50%;
+    animation: pulseGlow 3s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.4; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+.envelope-box {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope-box:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid var(--accent-secondary);
+    opacity: 0.6;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 3;
+}
+
+.envelope-box.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-letter-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+}
+
+.heart-seal {
+    width: 48px;
+    height: 48px;
+    color: var(--accent-color);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+    animation: floatHeart 2s infinite ease-in-out;
+}
+
+@keyframes floatHeart {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-6px) scale(1.08); }
+}
+
+.to-preview {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.tap-instruction {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.pulse-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    animation: textPulse 2s infinite;
+}
+
+@keyframes textPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+/* Primary Button Styling */
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 50px;
+    border: none;
+    background: var(--accent-color);
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: var(--transition);
+}
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+}
+
+.glow-btn {
+    animation: btnGlow 2s infinite alternate;
+}
+
+@keyframes btnGlow {
+    from { box-shadow: 0 0 15px var(--accent-secondary); }
+    to { box-shadow: 0 0 30px var(--accent-color); }
+}
+
+/* --------------------------------------------------------------------------
+   5. STAGE 2: Card Navigation Tabs & Main Featured Video Section
+   -------------------------------------------------------------------------- */
+.main-card-nav {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 28px;
+    border-radius: 50px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Hide scrollbar for Chrome/Safari/Firefox */
+    -ms-overflow-style: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.main-card-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.card-tab-btn {
+    flex: 1;
+    min-width: max-content;
+    padding: 10px 18px;
+    border-radius: 40px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.card-tab-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.card-tab-btn.active {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-tab-pane {
+    opacity: 1;
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.card-tab-pane.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.tab-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 30px;
+}
+
+.tab-nav-footer button {
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   5B. Featured Main Video Container & Special Message Box
+   -------------------------------------------------------------------------- */
+.main-video-section {
+    padding: 32px;
+    margin-bottom: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.main-video-heading {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.featured-video-frame {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 24px auto;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    background: #000;
+    border: 2px solid var(--glass-border);
+}
+
+.video-glow-effect {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+}
+
+.featured-video-frame video {
+    width: 100%;
+    max-height: 440px;
+    display: block;
+    object-fit: contain;
+}
+
+.special-video-message-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    text-align: left;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.message-box-icon {
+    background: var(--accent-color);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.heart-pulse {
+    animation: heartPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.message-box-text h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 4px;
+}
+
+.message-box-text p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 12px;
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* Letter Card */
+.letter-card {
+    position: relative;
+    padding: 40px;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.card-decor {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.5;
+}
+
+.card-decor.top-left { top: 15px; left: 20px; }
+.card-decor.top-right { top: 15px; right: 20px; }
+
+.letter-heading {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 24px;
+}
+
+.letter-body {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+}
+
+.letter-paragraph-block {
+    margin-bottom: 24px;
+}
+
+.letter-paragraph-block p {
+    margin-bottom: 12px;
+}
+
+/* Inline Polaroid Style Photo attached inside letter paragraph */
+.inline-letter-image {
+    margin: 16px 0;
+    display: inline-block;
+    padding: 10px 10px 24px 10px;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+    transform: rotate(-1.5deg);
+    max-width: 100%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.inline-letter-image:hover {
+    transform: rotate(0deg) scale(1.03);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.2);
+}
+
+.inline-letter-image img,
+.inline-letter-image video {
+    max-width: 100%;
+    max-height: 320px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.inline-image-caption {
+    font-family: var(--font-handwriting);
+    font-size: 1.4rem;
+    color: #333;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.signature {
+    text-align: right;
+    border-top: 1px dashed var(--glass-border);
+    padding-top: 20px;
+}
+
+.signature p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.sender-signature-txt {
+    font-family: var(--font-handwriting);
+    font-size: 2.4rem;
+    color: var(--accent-color);
+}
+
+/* --------------------------------------------------------------------------
+   6. Forgiveness Interactive Decision Box
+   -------------------------------------------------------------------------- */
+.forgiveness-box {
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    min-height: 220px;
+}
+
+.box-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.begging-caption {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.decision-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    min-height: 60px;
+}
+
+.choice-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.yes-btn {
+    background: var(--accent-color);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.yes-btn:hover {
+    transform: scale(1.08);
+    background: var(--accent-hover);
+}
+
+.no-btn {
+    background: rgba(0, 0, 0, 0.08);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    position: relative;
+}
+
+/* Success State */
+.success-state {
+    animation: fadeInScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.celebrate-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: #2ec4b6;
+    color: #ffffff;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.success-state h4 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: var(--accent-color);
+}
+
+.happy-stickers {
+    font-size: 2rem;
+    margin-top: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   7. Memory Jar Cards Grid (Text + Image/Video Attachment)
+   -------------------------------------------------------------------------- */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.memory-jar-section {
+    margin-bottom: 40px;
+}
+
+.memory-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.memory-card {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px) rotate(1deg);
+    border-color: var(--accent-color);
+}
+
+.card-num {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin-bottom: 8px;
+}
+
+.card-txt {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Attached Media inside Reason Card */
+.card-media-attachment {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    margin-top: 10px;
+}
+
+.card-media-attachment img,
+.card-media-attachment video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   8. Multi Photo & Video Gallery Grid
+   -------------------------------------------------------------------------- */
+.gallery-section {
+    margin-bottom: 40px;
+}
+
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.gallery-filters {
+    display: flex;
+    gap: 6px;
+}
+
+.filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: var(--transition);
+}
+
+.filter-btn.active {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+.gallery-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.media-item {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+}
+
+.media-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.media-item img,
+.media-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 60%);
+    opacity: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+    transition: opacity 0.3s ease;
+}
+
+.media-item:hover .media-overlay {
+    opacity: 1;
+}
+
+.media-caption {
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.video-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Redeemable Friendship Coupons
+   -------------------------------------------------------------------------- */
+.coupons-section {
+    margin-bottom: 40px;
+}
+
+.coupons-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.coupons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.coupon-card {
+    position: relative;
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    border: 2px dashed var(--accent-secondary);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.coupon-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.coupon-card.claimed {
+    opacity: 0.6;
+    border-style: solid;
+    border-color: #2ec4b6;
+    background: rgba(46, 196, 182, 0.1);
+}
+
+.coupon-icon {
+    font-size: 2.2rem;
+}
+
+.coupon-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.coupon-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.coupon-claimed-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #2ec4b6;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Footer & Share Button
+   -------------------------------------------------------------------------- */
+.card-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.share-btn {
+    margin-bottom: 16px;
+}
+
+.made-with-love {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   11. Modals & Lightbox
+   -------------------------------------------------------------------------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Lightbox Modal */
+.lightbox-content {
+    position: relative;
+    z-index: 2;
+    max-width: 90vw;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.media-container {
+    max-width: 100%;
+    max-height: 75vh;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.media-container img,
+.media-container video {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.lightbox-caption {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   12. Studio / Customizer Modal
+   -------------------------------------------------------------------------- */
+.studio-container, .share-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.studio-header, .share-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.studio-header h2, .share-header h2 {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.studio-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.studio-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.theme-picker {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.theme-opt-btn {
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.theme-opt-btn.active {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.theme-rose-picker { background: #ffe6ea; color: #800f2f; }
+.theme-midnight-picker { background: #1a1430; color: #e0aaff; }
+.theme-lavender-picker { background: #f3e8ff; color: #581c87; }
+.theme-sunset-picker { background: #ffedd5; color: #7c2d12; }
+
+.dynamic-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.small-btn {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: none;
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.dynamic-inputs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dynamic-input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--glass-border);
+}
+
+.dynamic-input-row-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.dynamic-input-row-header input,
+.dynamic-input-row-header textarea {
+    flex: 1;
+}
+
+.remove-row-btn {
+    background: #e63946;
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Upload Dropzone & Media Adder */
+.upload-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 2px dashed var(--accent-secondary);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.upload-dropzone:hover {
+    border-color: var(--accent-color);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.hidden-input {
+    display: none;
+}
+
+.url-input-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.studio-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.studio-media-thumb {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.studio-media-thumb img, .studio-media-thumb video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-thumb-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background: rgba(230, 57, 70, 0.9);
+    color: #fff;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.studio-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Share Modal */
+.share-body {
+    padding: 24px;
+}
+
+.copy-link-box {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.copy-link-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+}
+
+.copy-alert {
+    margin-top: 12px;
+    color: #2ec4b6;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .letter-card {
+        padding: 24px;
+    }
+
+    .letter-heading {
+        font-size: 2rem;
+    }
+
+    .decision-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .floating-btn span {
+        display: none;
+    }
+
+    .theme-picker {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Save Notification Toast */
+.save-toast-banner {
+    position: fixed;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2ec4b6;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.save-toast-banner.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 30px);
+}
+
+/* Hide Create Yours button, studio modal, and all editing controls for receiver view */
+body.is-receiver-view #openStudioBtn,
+body.is-receiver-view .studio-btn,
+body.is-receiver-view .apply-tab-btn,
+body.is-receiver-view #applyPreviewBtn,
+body.is-receiver-view #studioModal,
+body.is-receiver-view #shareCardBtn,
+body.is-receiver-view .studio-footer,
+.is-receiver-view #openStudioBtn,
+.is-receiver-view .studio-btn,
+.is-receiver-view .apply-tab-btn,
+.is-receiver-view #applyPreviewBtn,
+.is-receiver-view #studioModal,
+.is-receiver-view #shareCardBtn,
+.is-receiver-view .studio-footer {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+}

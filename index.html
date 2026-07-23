@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You 💌</title>
+    <meta name="description" content="A sweet and heartfelt interactive apology & memory card crafted with love.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Instant Global Click Handlers -->
+    <script>
+        window.openStudioDirectly = function() {
+            if (window.app && typeof window.app.openStudioDirectly === 'function') {
+                window.app.openStudioDirectly();
+            } else {
+                const modal = document.getElementById('studioModal');
+                if (modal) modal.classList.remove('hidden');
+            }
+        };
+        window.openEnvelopeDirectly = function() {
+            if (window.app && typeof window.app.openEnvelopeDirectly === 'function') {
+                window.app.openEnvelopeDirectly();
+            } else {
+                const envBox = document.getElementById('envelopeBox');
+                const envStage = document.getElementById('envelopeStage');
+                const cardStage = document.getElementById('cardStage');
+                if (envBox) envBox.classList.add('open');
+                setTimeout(() => {
+                    if (envStage) envStage.classList.add('hidden');
+                    if (cardStage) cardStage.classList.remove('hidden');
+                }, 500);
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-rose">
+    <!-- Background Canvas for Floating Hearts & Sparkles -->
+    <canvas id="bgCanvas"></canvas>
+    
+    <!-- Audio Controls Floating Button -->
+    <button id="audioToggleBtn" class="floating-btn audio-btn" title="Toggle Ambient Music">
+        <i data-lucide="music"></i>
+        <span class="sound-wave">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <!-- Studio / Customizer Launcher -->
+    <button id="openStudioBtn" onclick="openStudioDirectly();" class="floating-btn studio-btn" title="Customize & Create Your Own">
+        <i data-lucide="wand-2"></i>
+        <span>Create Yours</span>
+    </button>
+
+    <!-- Main Container -->
+    <main class="app-container">
+
+        <!-- STAGE 1: INTERACTIVE ENVELOPE UNBOXING -->
+        <section id="envelopeStage" class="stage active">
+            <div class="envelope-wrapper">
+                <div class="glowing-halo"></div>
+                <div class="envelope-box" id="envelopeBox" onclick="openEnvelopeDirectly();">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-pocket"></div>
+                    <div class="envelope-letter-preview                        <i data-lucide="heart" class="heart-seal"></i>
+                        <p class="to-preview">To: <span class="recipient-name-txt">rasmalai</span> 💕</p>
+                    </div>
+                </div>
+                <div class="tap-instruction">
+                    <p class="pulse-text">Tap envelope to open your special message...</p>
+                    <button id="openEnvelopeBtn" onclick="openEnvelopeDirectly();" class="primary-btn glow-btn">
+                        <i data-lucide="mail-open"></i> Open Envelope 💌
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- STAGE 2: HEARTFELT CARD & INTERACTIVE EXPERIENCE -->
+        <section id="cardStage" class="stage hidden">
+            
+            <!-- Header Greeting -->
+            <header class="card-header">
+                <div class="badge-tag">
+                    <i data-lucide="heart-handshake"></i> From the Bottom of My Heart
+                </div>
+                <h1 class="main-title">Dear <span class="recipient-name-txt">rasmalai</span>,</h1>
+                <p class="subtitle" id="subtitleTxt">I wanted to send you something special...</p>
+            </header>
+
+            <!-- Main Tabbed Navigation Bar (No Long Scrolling Required!) -->
+            <nav class="main-card-nav glass-panel">
+                <button class="card-tab-btn active" data-card-tab="tab-letter">
+                    <i data-lucide="mail"></i> <span>Letter</span>
+                </button>
+                <button class="card-tab-btn" data-card-tab="tab-video">
+                    <i data-lucide="video"></i> <span>Special Message</span>
+                </button>
+                <button class="card-tab-btn" data-card-tab="tab-forgive">
+                    <i data-lucide="heart"></i> <span>Forgive Me?</span>
+                </button>
+                <button class="card-tab-btn" data-card-tab="tab-reasons">
+                    <i data-lucide="star"></i> <span>Reasons</span>
+                </button>
+            </nav>
+
+            <!-- TAB PANE 1: HEARTFELT LETTER -->
+            <div id="card-tab-letter" class="card-tab-pane active">
+                <article class="letter-card glass-panel">
+                    <div class="card-decor top-left">🌸</div>
+                    <div class="card-decor top-right">✨</div>
+                    
+                    <div class="letter-content">
+                        <h2 class="letter-heading" id="letterHeading">I'm Truly Sorry</h2>
+                        
+                        <!-- Dynamic Letter Paragraphs & Embedded Photos -->
+                        <div class="letter-body" id="letterBodyTxt">
+                            <div class="letter-paragraph-block">
+                                <p>I know I messed up, and I really regret making you feel hurt or let down. Our friendship means the absolute world to me, and not being okay with you feels so empty. i dont wanna lose you and you me a lot to me you are too special important close for me and this bond too i know i am sometimes too much bu t i know you can handle me and done it so far and you always care for me and i am grateful for that and sometimes i feel you dont deserve me i trust you a lot and can share anything i know that i have leaver side and idc side but for you its completely different i get affected by you like to talk to you and get melted when you call me something hn farq padhta h it is what it is and you always be my bachha gudda duggu gudiya rani pyaara beta rasmalai  and i know you have gone through something and still going on but the way you handle the things is great proud of you bachha touchwood may this bond forever</p>
+                                <div class="inline-letter-image">
+                                    <img src="https://tse2.mm.bing.net/th/id/OIP.DIbrmqHaaiSM1Mgp2xBAgwHaE3?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="keep shinning like a star✨">
+                                    <div class="inline-image-caption">keep shinning like a star✨</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="signature">
+                            <p>With lots of love,</p>
+                            <h3 class="sender-signature-txt" id="senderNameTxt">bachha</h3>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="tab-nav-footer">
+                    <button class="secondary-btn next-tab-btn" data-next-tab="tab-video">
+                        Special Message ➔ <i data-lucide="sparkles"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB PANE 2: SPECIAL MESSAGE (SUPPORTS BOTH PHOTO & VIDEO) -->
+            <div id="card-tab-video" class="card-tab-pane hidden">
+                <section class="main-video-section glass-panel">
+                    <div class="main-video-header">
+                        <h2 class="main-video-heading" id="mainVideoHeading">A Special Message For You ✨💖</h2>
+                    </div>
+
+                    <!-- Media Container Frame supporting both Video & Photo -->
+                    <div class="featured-video-frame" id="specialMediaFrame">
+                        <div class="video-glow-effect"></div>
+                        <video id="mainFeaturedVideoPlayer" src="1000070965.mp4" controls autoplay muted loop playsinline preload="auto">
+                            Your browser does not support video playback.
+                        </video>
+                        <img id="mainFeaturedImagePlayer" src="" alt="Special Message Photo" class="hidden">
+                    </div>
+
+                    <div class="special-video-message-box">
+                        <div class="message-box-icon"><i data-lucide="heart" class="heart-pulse"></i></div>
+                        <div class="message-box-text">
+                            <h4>Special Message:</h4>
+                            <p id="mainVideoCaptionTxt">I created this special message for you to show how much our friendship means to me! 💖</p>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tab-nav-footer">
+                    <button class="secondary-btn prev-tab-btn" data-prev-tab="tab-letter">
+                        ⬅️ Read Letter
+                    </button>
+                    <button class="primary-btn next-tab-btn" data-next-tab="tab-forgive">
+                        Answer Question ➔ <i data-lucide="heart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB PANE 3: FORGIVENESS DECISION -->
+            <div id="card-tab-forgive" class="card-tab-pane hidden">
+                <section class="forgiveness-box glass-panel">
+                    <h3 class="box-title">Will You Forgive Me? 🥺👉👈</h3>
+                    <p class="begging-caption" id="beggingCaptionTxt">I promise to always annoy you,care for you , spam you and always be there whenever you need me 🧋✨</p>
+                    
+                    <div class="decision-buttons" id="decisionContainer">
+                        <button id="yesBtn" class="choice-btn yes-btn">
+                            <i data-lucide="heart"></i> Yes, I Forgive You! 💕
+                        </button>
+                        <button id="noBtn" class="choice-btn no-btn">
+                            <i data-lucide="frown"></i> Still Mad 😤
+                        </button>
+                    </div>
+
+                    <div id="successState" class="success-state hidden">
+                        <div class="celebrate-badge">🎉 FORGIVEN & REUNITED! 🎉</div>
+                        <h4>Yay! You're the Best! 🥰💖</h4>
+                        <p>Thank you for giving me another chance. I promise to cherish our bond forever!</p>
+                        <div class="happy-stickers">
+                            <span>🤗</span><span>💖</span><span>🧋</span><span>✨</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="tab-nav-footer">
+                    <button class="secondary-btn prev-tab-btn" data-prev-tab="tab-video">
+                        ⬅️ Special Message
+                    </button>
+                    <button class="secondary-btn next-tab-btn" data-next-tab="tab-reasons">
+                        See Special Reasons ➔ <i data-lucide="sparkles"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB PANE 4: SWEET REASONS & MEMORIES -->
+            <div id="card-tab-reasons" class="card-tab-pane hidden">
+                <section class="memory-jar-section">
+                    <h3 class="section-title">
+                        <i data-lucide="sparkles"></i> Sweet Memories & Special Reasons
+                    </h3>
+                    <div class="memory-cards-grid" id="memoryCardsGrid">
+                        <article class="memory-card">
+                            <div>
+                                <div class="card-num">Reason #1</div>
+                                <p class="card-txt">You always listen when I need someone to talk and you are pretty as</p>
+                            </div>
+                            <div class="card-media-attachment"><img src="https://images.fineartamerica.com/images-medium-large/lavender-lilly-talea-gokey.jpg" alt="Lavender flower"></div>
+                        </article>
+                        <article class="memory-card">
+                            <div>
+                                <div class="card-num">Reason #2</div>
+                                <p class="card-txt">You are sweet as</p>
+                            </div>
+                            <div class="card-media-attachment"><img src="https://www.bing.com/th/id/OIP.2NvVD16QvLOYyTJyPSWTiAHaLG?w=193&h=290&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=ImgAns&rm=2" alt="Sweet image"></div>
+                        </article>
+                        <article class="memory-card">
+                            <div>
+                                <div class="card-num">Reason #3</div>
+                                <p class="card-txt">We have the best memories</p>
+                            </div>
+                            <div class="card-media-attachment"><img src="https://c.tenor.com/IIVRczBOR1sAAAAM/cats-jump.gif" alt="Cats jump GIF"></div>
+                        </article>
+                        <article class="memory-card">
+                            <div>
+                                <div class="card-num">Reason #4</div>
+                                <p class="card-txt">For me you are special as</p>
+                            </div>
+                            <div class="card-media-attachment"><img src="https://tse3.mm.bing.net/th/id/OIP.LOGCEbxrYhSqypUNENGBZQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=32" alt="Special photo"></div>
+                        </article>
+                        <article class="memory-card">
+                            <div>
+                                <div class="card-num">Reason #5</div>
+                                <p class="card-txt">You calm me as</p>
+                            </div>
+                            <div class="card-media-attachment"><img src="https://i.pinimg.com/originals/1e/59/f0/1e59f0407b15e9b49355ee35a1094358.jpg" alt="Calm image"></div>
+                        </article>
+                        <article class="memory-card">
+                            <div>
+                                <div class="card-num">Reason #6</div>
+                                <p class="card-txt">You comfort me as</p>
+                            </div>
+                            <div class="card-media-attachment"><img src="https://wallpaperbat.com/img/71545271-bear-lake-wallpaper-4k-rocky-mountain.jpg" alt="Comfort image"></div>
+                        </article>
+                    </div>
+                </section>ages Rendered by JS -->
+                    </div>
+                </section>
+
+                <div class="tab-nav-footer">
+                    <button class="secondary-btn prev-tab-btn" data-prev-tab="tab-forgive">
+                        ⬅️ Forgiveness Box
+                    </button>
+                </div>
+            </div>
+
+            <!-- Share & Footer -->
+            <footer class="card-footer">
+                <button id="shareCardBtn" class="primary-btn share-btn">
+                    <i data-lucide="share-2"></i> Share This Card
+                </button>
+                <p class="made-with-love">Crafted with ❤️ especially for <span class="recipient-name-txt">Bestie</span></p>
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- LIGHTBOX MODAL FOR MEDIA -->
+    <div id="lightboxModal" class="modal hidden">
+        <div class="modal-overlay" id="lightboxOverlay"></div>
+        <div class="lightbox-content">
+            <button class="close-modal-btn" id="closeLightboxBtn">&times;</button>
+            <div class="media-container" id="lightboxMediaContainer">
+                <!-- Image or Video dynamically inserted -->
+            </div>
+            <p id="lightboxCaption" class="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <!-- STUDIO / CUSTOMIZER MODAL -->
+    <div id="studioModal" class="modal hidden">
+        <div class="modal-overlay" id="studioOverlay"></div>
+        <div class="studio-container glass-panel">
+            <header class="studio-header">
+                <h2><i data-lucide="edit-3"></i> Customize Your Message & Media</h2>
+                <button class="close-modal-btn" id="closeStudioBtn">&times;</button>
+            </header>
+
+            <div class="studio-body">
+                <!-- Navigation Tabs inside Studio -->
+                <div class="studio-tabs">
+                    <button class="tab-btn active" data-tab="tab-general"><i data-lucide="user"></i> General</button>
+                    <button class="tab-btn" data-tab="tab-mainvideo"><i data-lucide="sparkles"></i> Special Message</button>
+                    <button class="tab-btn" data-tab="tab-letter"><i data-lucide="file-text"></i> Letter & Photos</button>
+                    <button class="tab-btn" data-tab="tab-memories"><i data-lucide="star"></i> Reasons + Photos</button>
+                </div>
+
+                <!-- TAB 1: GENERAL -->
+                <div id="tab-general" class="tab-content active">
+                    <div class="form-group">
+                        <label>Friend's Name / Nickname</label>
+                        <input type="text" id="inputRecipient" placeholder="e.g. Sarah, Alex, Bestie">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="inputSender" placeholder="e.g. John">
+                    </div>
+                    <div class="form-group">
+                        <label>Color Theme</label>
+                        <div class="theme-picker">
+                            <button class="theme-opt-btn theme-rose-picker active" data-theme="theme-rose">🌸 Soft Rose</button>
+                            <button class="theme-opt-btn theme-midnight-picker" data-theme="theme-midnight">🌙 Midnight Stars</button>
+                            <button class="theme-opt-btn theme-lavender-picker" data-theme="theme-lavender">🪻 Lavender Dream</button>
+                            <button class="theme-opt-btn theme-sunset-picker" data-theme="theme-sunset">🐝 Honey & Sunset</button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--glass-border);">
+                        <label>📋 Import / Paste Card Code (Apply Custom Code)</label>
+                        <div class="url-input-row">
+                            <input type="text" id="pasteCodeInput" placeholder="Paste card code or #card=... link here">
+                            <button id="applyPastedCodeBtn" class="small-btn" style="background: var(--accent-color); color: white; white-space: nowrap;">✨ Apply Code</button>
+                        </div>
+                    </div>
+                    <div class="tab-action-bar" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="primary-btn apply-tab-btn" style="background: linear-gradient(135deg, #ff4b72, #ff758c); color: white; flex: 1;">
+                            ✨ Apply Changes & Preview 👁️
+                        </button>
+                        <button class="secondary-btn download-tab-btn">
+                            📥 Download Card File (.json)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB: SPECIAL MESSAGE (SUPPORTS BOTH PHOTO & VIDEO) -->
+                <div id="tab-mainvideo" class="tab-content">
+                    <div class="form-group">
+                        <label>Special Message Heading</label>
+                        <input type="text" id="inputMainVideoHeading" placeholder="e.g. A Special Message For You ✨💖">
+                    </div>
+
+                    <div class="media-upload-area">
+                        <label class="upload-dropzone" for="mainVideoFileInput">
+                            <i data-lucide="upload-cloud"></i>
+                            <p><strong>Upload Animated GIF, Photo, or Video</strong></p>
+                            <span>Supports Animated GIFs, JPG, PNG, WEBM, MP4, MOV</span>
+                            <input type="file" id="mainVideoFileInput" accept="image/gif,image/*,video/*" class="hidden-input">
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Or Enter Direct GIF / Photo / Video URL</label>
+                        <input type="text" id="inputMainVideoUrl" placeholder="GIF URL, Photo URL, or Video URL">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Message Note</label>
+                        <textarea id="inputMainVideoCaption" rows="3" placeholder="Write your special message note here..."></textarea>
+                    </div>
+                    <div class="tab-action-bar" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="primary-btn apply-tab-btn" style="background: linear-gradient(135deg, #ff4b72, #ff758c); color: white; flex: 1;">
+                            ✨ Apply Changes & Preview 👁️
+                        </button>
+                        <button class="secondary-btn download-tab-btn">
+                            📥 Download Card File (.json)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: LETTER & TEXT WITH IMAGES -->
+                <div id="tab-letter" class="tab-content">
+                    <div class="form-group">
+                        <label>Letter Heading</label>
+                        <input type="text" id="inputHeading" placeholder="e.g. I'm So Sorry & I Miss You 🥺">
+                    </div>
+                    
+                    <div class="dynamic-list-header">
+                        <label>Letter Paragraphs & Paragraph Photos</label>
+                        <button id="addParagraphBtn" class="small-btn"><i data-lucide="plus"></i> Add Paragraph</button>
+                    </div>
+                    <div id="studioLetterParagraphsList" class="dynamic-inputs-list">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="form-group" style="margin-top: 16px;">
+                        <label>Playful Begging Prompt</label>
+                        <input type="text" id="inputBegging" placeholder="e.g. I promise to make it up with boba!">
+                    </div>
+                    <div class="tab-action-bar" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="primary-btn apply-tab-btn" style="background: linear-gradient(135deg, #ff4b72, #ff758c); color: white; flex: 1;">
+                            ✨ Apply Changes & Preview 👁️
+                        </button>
+                        <button class="secondary-btn download-tab-btn">
+                            📥 Download Card File (.json)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: REASONS / MEMORIES WITH PHOTOS -->
+                <div id="tab-memories" class="tab-content">
+                    <div class="dynamic-list-header">
+                        <label>Reasons & Memories (Text + Photo/Video Attachment)</label>
+                        <button id="addMemoryBtn" class="small-btn"><i data-lucide="plus"></i> Add Memory Card</button>
+                    </div>
+                    <div id="studioMemoriesList" class="dynamic-inputs-list">
+                        <!-- Rendered by JS -->
+                    </div>
+                    <div class="tab-action-bar" style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="primary-btn apply-tab-btn" style="background: linear-gradient(135deg, #ff4b72, #ff758c); color: white; flex: 1;">
+                            ✨ Apply Changes & Preview 👁️
+                        </button>
+                        <button class="secondary-btn download-tab-btn">
+                            📥 Download Card File (.json)
+                        </button>
+                    </div>
+                </div>
+
+            </div><!-- end studio-body -->
+
+            <footer class="studio-footer">
+                <button id="applyPreviewBtn" class="primary-btn preview-btn" style="background: linear-gradient(135deg, #ff4b72, #ff758c); color: white; flex: 1.5;">
+                    ✨ Apply Changes & Preview 👁️
+                </button>
+                <button id="exportCardBtn" class="secondary-btn download-btn" title="Download your custom card file (.json)">
+                    📥 Download Card (.json)
+                </button>
+                <label for="importCardFileInput" class="secondary-btn" title="Open saved card file (.json)" style="cursor: pointer;">
+                    📂 Open Card
+                    <input type="file" id="importCardFileInput" accept=".json" class="hidden-input">
+                </label>
+                <button id="generateShareUrlBtn" class="secondary-btn share-link-btn">
+                    <i data-lucide="link-2"></i> Share Link
+                </button>
+            </footer>
+        </div><!-- end studio-container -->
+    </div><!-- end studioModal -->
+
+    <!-- SAVE SUCCESS TOAST NOTIFICATION -->
+    <div id="saveNotificationToast" class="save-toast-banner hidden">
+        <span>✨ Changes Applied & Card Updated! 👁️</span>
+    </div>
+
+    <!-- SHARE SUCCESS MODAL -->
+    <div id="shareModal" class="modal hidden">
+        <div class="modal-overlay" id="shareOverlay"></div>
+        <div class="share-container glass-panel">
+            <header class="share-header">
+                <h2><i data-lucide="send"></i> Your Card is Ready to Send!</h2>
+                <button class="close-modal-btn" id="closeShareBtn">&times;</button>
+            </header>
+            <div class="share-body">
+                <p>Copy this personalized link and send it directly to your friend via WhatsApp, iMessage, Instagram, or Email:</p>
+                <div class="copy-link-box">
+                    <input type="text" id="shareUrlInput" readonly>
+                    <button id="copyShareUrlBtn" class="primary-btn"><i data-lucide="copy"></i> Copy</button>
+                </div>
+                <div id="copyAlert" class="copy-alert hidden">
+                    <i data-lucide="check-circle-2"></i> Link copied to clipboard!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application JavaScript Modules -->
+    <script src="js/audio.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Safely initialize Lucide icons
+        if (typeof lucide !== 'undefined' && lucide.createIcons) {
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
